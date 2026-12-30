@@ -1,0 +1,82 @@
+﻿[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pytest-playwright-self-healing"
+version = "1.0.0"
+description = "PPSH — Self-healing locator framework for Python Playwright and pytest-playwright. Runs on any laptop: no GPU, model, or subscription needed."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Jason Fredriksson" }
+]
+keywords = [
+  "playwright",
+  "pytest",
+  "pytest-playwright",
+  "self-healing",
+  "test-automation",
+  "qa",
+  "e2e",
+  "locators",
+  "page-object-model",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Framework :: Pytest",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Testing",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+  "playwright>=1.40.0",
+  "pytest>=7.4.0",
+  "pytest-playwright>=0.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest-asyncio>=0.23.0",
+  "build>=1.2.0",
+  "twine>=5.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/jasonfredriksson/ppsh"
+Repository = "https://github.com/jasonfredriksson/ppsh"
+Documentation = "https://jasonautomates.com/apps/ppsh/"
+Issues = "https://github.com/jasonfredriksson/ppsh/issues"
+"PSH (TypeScript/JS)" = "https://github.com/jasonfredriksson/playwright-self-healing"
+
+[project.entry-points.pytest11]
+ppsh = "ppsh.plugin"
+
+[project.scripts]
+ppsh-approve = "ppsh.cli:main"
+self-healing-approve = "ppsh.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ppsh"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/ppsh",
+  "README.md",
+  "CHANGELOG.md",
+  "LICENSE",
+  "docs",
+  "examples",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
