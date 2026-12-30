@@ -4,6 +4,9 @@ All notable changes to **PPSH (`pytest-playwright-self-healing`)** will be docum
 
 ## [1.0.0] - 2026-12-30
 
+### Fixed
+- The basic usage example now serves its own bundled login page and sets `base_url` when `--base-url` is not given, so the documented `pytest examples/basic_usage/tests` command passes.
+
 ### Added
 - Initial Python port of [PSH (`playwright-self-healing`)](https://github.com/jasonfredriksson/playwright-self-healing) v1.3.0.
 - Six-dimension deterministic DOM similarity scoring engine (`textContent`, `tagName`, `attributes`, `structure`, `visualPosition`, `ariaRole`) with semantic tag groups, hash-class filtering, and ambiguity margin checks.

@@ -12,3 +12,5 @@ Run with:
 ```bash
 pytest examples/basic_usage/tests
 ```
+
+The example serves its bundled `app/login.html` on a local port and maps `/login` to it, so no `--base-url` is needed. Pass `--base-url` to run it against another site.
