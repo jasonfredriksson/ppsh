@@ -77,20 +77,24 @@ SCAN_CANDIDATES_JS = """
   const depth = opts.depth || 3;
   const maxCandidates = opts.maxCandidates || 200;
   const allowEmptyBoxes = !!opts.allowEmptyBoxes;
+  const BS = String.fromCharCode(92);
+  const DQ = String.fromCharCode(34);
 
   const escapeCss = (value) => {
     if (typeof CSS !== 'undefined' && typeof CSS.escape === 'function') {
       return CSS.escape(value);
     }
-    return String(value).replace(/[^a-zA-Z0-9_-]/g, (ch) => '\\' + ch);
+    return String(value).replace(/[^a-zA-Z0-9_-]/g, (ch) => BS + ch);
   };
+
+  const escapeAttr = (value) => String(value).split(BS).join(BS + BS).split(DQ).join(BS + DQ);
 
   const buildSelector = (el) => {
     const tag = el.tagName.toLowerCase();
     const testId = el.getAttribute('data-testid') || el.getAttribute('data-test-id');
     if (testId) {
       const attr = el.hasAttribute('data-testid') ? 'data-testid' : 'data-test-id';
-      const sel = '[' + attr + '="' + testId.replace(/"/g, '\\"') + '"]';
+      const sel = '[' + attr + '=' + DQ + escapeAttr(testId) + DQ + ']';
       if (document.querySelectorAll(sel).length === 1) return sel;
     }
     if (el.id) {
@@ -101,15 +105,14 @@ SCAN_CANDIDATES_JS = """
     }
     const name = el.getAttribute('name');
     if (name) {
-      const sel = tag + '[name="' + name.replace(/"/g, '\\"') + '"]';
+      const sel = tag + '[name=' + DQ + escapeAttr(name) + DQ + ']';
       if (document.querySelectorAll(sel).length === 1) return sel;
     }
     const ariaLabel = el.getAttribute('aria-label');
     if (ariaLabel) {
-      const sel = tag + '[aria-label="' + ariaLabel.replace(/"/g, '\\"') + '"]';
+      const sel = tag + '[aria-label=' + DQ + escapeAttr(ariaLabel) + DQ + ']';
       if (document.querySelectorAll(sel).length === 1) return sel;
     }
-    // Build nth-of-type path up to nearest id or body
     const parts = [];
     let cur = el;
     while (cur && cur !== document.body && parts.length < 5) {

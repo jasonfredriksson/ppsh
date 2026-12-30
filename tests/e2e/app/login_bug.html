@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PPSH Demo — Sign In (real bug)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0b0f17; color: #e6edf7; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    main { background: #121826; border: 1px solid #26324a; border-radius: 14px; padding: 32px; width: 380px; }
+    label { display: block; margin-top: 14px; font-size: 14px; color: #93a4bd; }
+    input { width: 100%; padding: 10px; margin-top: 6px; border-radius: 8px; border: 1px solid #334155; background: #0b0f17; color: #fff; box-sizing: border-box; }
+    button { margin-top: 20px; width: 100%; padding: 11px; border: 0; border-radius: 8px; background: #10b981; color: #052e16; font-weight: 700; cursor: pointer; }
+    [role="status"] { margin-top: 16px; padding: 10px; border-radius: 8px; background: rgba(239,68,68,0.14); color: #fca5a5; display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sign in</h1>
+    <form id="login-form">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" />
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" />
+      <button id="login-submit" class="btn primary-cta" type="submit" aria-label="Sign in">Sign in</button>
+    </form>
+    <div id="banner" role="status"></div>
+  </main>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const banner = document.getElementById('banner');
+      banner.textContent = 'Error: account login service unavailable';
+      banner.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
